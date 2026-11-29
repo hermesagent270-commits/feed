@@ -1,0 +1,55 @@
+[
+  {
+    "step": "GET /api/markets (SEQ)",
+    "index": 10000,
+    "mark": 10500,
+    "longOi": 10000,
+    "shortOi": 0
+  },
+  {
+    "step": "POST /api/markets/perp/preview mode=flip side=short collateral 2000 lev 5",
+    "status": 200,
+    "preview": {
+      "ticker": "SEQ",
+      "side": "short",
+      "action": "flip",
+      "collateralCents": 2000,
+      "sizeCents": 10000,
+      "leverage": 5,
+      "feeCents": 20,
+      "totalDebitCents": 2010,
+      "indexPriceCents": 10000,
+      "preMarkPriceCents": 10500,
+      "executionPriceCents": 9500,
+      "priceImpactBps": 952,
+      "estimatedLiquidationPriceCents": 11162,
+      "fundingRateBps": -500
+    }
+  },
+  {
+    "step": "confirmation dialog",
+    "estPrice": "95 pts",
+    "estLiq": "111.62 pts",
+    "tightWarning": false
+  },
+  {
+    "step": "POST /api/markets/perp/SEQ/open (flip)",
+    "status": 201,
+    "action": "flip",
+    "executionPriceCents": 9500,
+    "entryPriceCents": 9500,
+    "liquidationPriceCents": 11162,
+    "side": "short",
+    "sizeCents": 10000,
+    "marginCents": 2000
+  },
+  {
+    "step": "position card after flip",
+    "card": [
+      "100 pts",
+      "95 pts",
+      "95 pts",
+      "111.62 pts"
+    ]
+  }
+]
